@@ -1727,8 +1727,8 @@ poudriere_init() {
 	fi
 
 	# PARALLEL_JOBS us ncpu / 4 for best performance
-	local _parallel_jobs=$(sysctl -qn hw.ncpu)
-	_parallel_jobs=$((_parallel_jobs / 4))
+	local _parallel_jobs=2
+	_parallel_jobs=2
 
 	echo ">>> Creating poudriere.conf" | tee -a ${LOGFILE}
 	cat <<EOF >/usr/local/etc/poudriere.conf
@@ -1745,7 +1745,7 @@ CHECK_CHANGED_DEPS=yes
 ATOMIC_PACKAGE_REPOSITORY=yes
 COMMIT_PACKAGES_ON_FAILURE=no
 ALLOW_MAKE_JOBS=yes
-PARALLEL_JOBS=${_parallel_jobs}
+PARALLEL_JOBS=2
 EOF
 
 	if pkg info -e ccache; then
